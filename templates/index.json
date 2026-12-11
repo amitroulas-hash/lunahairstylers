@@ -313,24 +313,13 @@
       "settings": {}
     },
     "luna_argan_straightener_cta": {
-      "type": "rich-text",
-      "name": "Argan Oil Straightener link",
-      "blocks": {
-        "straightener_link": {
-          "type": "button",
-          "settings": {
-            "button_label": "Shop Argan Oil Straightener",
-            "button_link": "shopify://products/ceramic-argan-oil-infused-straightener",
-            "button_style_secondary": true
-          }
-        }
-      },
-      "block_order": [
-        "straightener_link"
-      ],
+      "type": "luna-featured-strip",
+      "name": "Argan Oil Straightener panel",
       "settings": {
-        "color_scheme": "background-1",
-        "full_width": false
+        "featured_product": "ceramic-argan-oil-infused-straightener",
+        "heading": "Argan Oil Straightener",
+        "benefit": "Sleek styles. Soft waves. Ceramic glide.",
+        "link_label": "Shop straightener"
       }
     }
   },
