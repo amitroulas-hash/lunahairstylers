@@ -10,6 +10,7 @@
       {%- endif -%}
       <div class="luna-featured-strip__copy">
         <h2 id="LunaFeatured-{{ section.id }}">{{ section.settings.heading | default: featured.title | escape }}</h2>
+        {% render 'luna-shopper-rating', item: featured %}
         {%- if section.settings.benefit != blank -%}
           <p>{{ section.settings.benefit | escape }}</p>
         {%- endif -%}
@@ -23,6 +24,7 @@
 {%- endif -%}
 
 <style>
+  .luna-shopper-rating {display:block;font-size:13px;font-weight:600;line-height:1.35;margin-top:5px;color:inherit}
   .luna-featured-strip {
     color: #fff;
     background: linear-gradient(110deg, #25172e 5%, #42203e 70%, #623456);

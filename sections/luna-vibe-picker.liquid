@@ -1,0 +1,242 @@
+<section id="luna-spotlight-{{ section.id }}" class="luna-vibe">
+  <div class="luna-vibe__inner">
+    <h2>Pick your vibe<span>.</span></h2>
+    <fieldset><legend class="visually-hidden">Choose your styling tool</legend>
+      {% for block in section.blocks %}
+        {% assign p = block.settings.product %}
+        {% case p.handle %}
+          {% when 'dryer' %}{% assign label = 'Dryer' %}
+          {% when 'ceramic-argan-oil-infused-straightener' %}{% assign label = 'Straightener' %}
+          {% when 'curling-tong' %}{% assign label = 'Curler' %}
+          {% when 'travel-straightener' %}{% assign label = 'Mini' %}
+          {% else %}{% assign label = p.title | default: block.settings.headline %}
+        {% endcase %}
+        <input class="luna-vibe__radio" type="radio" name="tool-{{ section.id }}" id="tool-{{ block.id }}" aria-controls="card-{{ block.id }}" {% if forloop.first %}checked{% endif %}>
+        <label for="tool-{{ block.id }}">{{ label | escape }}</label>
+        <article class="luna-vibe__card" id="card-{{ block.id }}" {{ block.shopify_attributes }}>
+          {% assign tool = block.settings.product_image | default: p.featured_image %}
+          {% assign model = block.settings.lifestyle_image | default: p.images[1] %}
+          <div class="luna-vibe__images">
+            {% if tool %}{{ tool | image_url: width: 800 | image_tag: class: 'luna-vibe__tool', loading: 'lazy', alt: p.title }}{% endif %}
+            {% if model %}{{ model | image_url: width: 500 | image_tag: class: 'luna-vibe__model', loading: 'lazy', alt: model.alt }}{% endif %}
+          </div>
+          <div class="luna-vibe__copy">
+            <p class="luna-vibe__name">{{ p.title | escape }}</p>
+            <h3>{{ block.settings.headline | escape }}</h3>
+            <p>{{ block.settings.hook | escape }}</p>
+            {% render 'luna-shopper-rating', item: p %}
+            {% if p != blank %}<div class="luna-vibe__offer"><strong>{{ p.selected_or_first_available_variant.price | money }}</strong><a href="{{ p.url }}">Shop {{ label | downcase | escape }} <span aria-hidden="true">→</span></a></div>{% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </fieldset>
+  </div>
+</section>
+<style>
+.luna-vibe {background:#fffaf8;color:#321b30;padding:clamp(28px,5vw,68px) 16px}
+.luna-vibe__inner {max-width:1120px;margin:auto}
+.luna-vibe h2,.luna-vibe h3 {color:inherit;margin:0;letter-spacing:-.045em;line-height:1.04}
+.luna-vibe h2 {font-size:clamp(38px,5vw,66px);margin-bottom:20px}
+.luna-vibe h2 span {color:#b64472}
+.luna-vibe fieldset {border:0;margin:0;padding:0;min-width:0;display:flex;flex-wrap:wrap;gap:6px;position:relative}
+.luna-vibe__radio {position:absolute;width:1px;height:1px;opacity:0}
+.luna-vibe label {cursor:pointer;border:1px solid #bcabb3;border-radius:28px;padding:0 clamp(10px,2vw,24px);min-height:44px;display:grid;place-items:center;font-size:15px;line-height:1;font-weight:600;background:white}
+.luna-vibe input:checked + label {background:#46213c;color:white;border-color:#46213c}
+.luna-vibe input:focus-visible + label,.luna-vibe a:focus-visible {outline:3px solid #8e3961;outline-offset:3px}
+.luna-vibe__card {display:none;order:1;flex:0 0 100%;min-width:0;margin-top:12px;background:#f3e5e9;border-radius:20px;overflow:hidden}
+.luna-vibe input:checked + label + article {display:grid;grid-template-columns:1.2fr 1fr}
+.luna-vibe__images {display:grid;grid-template-columns:64fr 36fr;align-items:stretch;min-width:0;background:#fff;gap:3px}
+.luna-vibe__images img {display:block;width:100%;height:100%;min-width:0;min-height:0}
+.luna-vibe__tool {object-fit:contain;max-height:360px;align-self:center}
+.luna-vibe__model {object-fit:cover;object-position:center 36%;max-height:360px}
+.luna-vibe__copy {align-self:center;padding:clamp(24px,4vw,48px)}
+.luna-vibe__copy p {font-size:16px;line-height:1.45;margin:12px 0}
+.luna-vibe__copy .luna-vibe__name {font-size:14px;font-weight:700;margin:0 0 12px}
+.luna-vibe h3 {font-size:clamp(32px,3.8vw,52px)}
+.luna-vibe__offer {display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:20px}
+.luna-vibe__offer strong {font-size:20px}
+.luna-vibe__offer a {display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 18px;border-radius:24px;color:white;background:#46213c;text-decoration:none;font-weight:700}
+@media(max-width:700px){
+.luna-vibe input:checked + label + article {grid-template-columns:1fr}
+.luna-vibe__images {height:clamp(165px,48vw,248px)}
+.luna-vibe__copy {padding:20px}
+.luna-vibe label {font-size:14px}
+.luna-vibe__offer {margin-top:14px}
+}
+</style>
+{% schema %}
+{
+  "name": "Luna Spotlight Slider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Luna spotlight"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Your styling mood starts here."
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro",
+      "default": "Explore the Luna stylers made for smooth finishes, glossy waves, fast drying and everyday good hair energy."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_price",
+      "label": "Show product price",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "spotlight_slide",
+      "name": "Spotlight slide",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "image_picker",
+          "id": "lifestyle_image",
+          "label": "Left lifestyle image"
+        },
+        {
+          "type": "image_picker",
+          "id": "product_image",
+          "label": "Right product image override"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Badge",
+          "default": "SMOOTH + SHINE"
+        },
+        {
+          "type": "text",
+          "id": "headline",
+          "label": "Headline",
+          "default": "Sleek styling without the salon spend."
+        },
+        {
+          "type": "textarea",
+          "id": "hook",
+          "label": "Hook",
+          "default": "A beauty-led Luna styler made for everyday routines, glossy results and smarter prices."
+        },
+        {
+          "type": "text",
+          "id": "bullet_1",
+          "label": "Bullet 1",
+          "default": "Easy everyday styling"
+        },
+        {
+          "type": "text",
+          "id": "bullet_2",
+          "label": "Bullet 2",
+          "default": "Glossy-looking results"
+        },
+        {
+          "type": "text",
+          "id": "bullet_3",
+          "label": "Bullet 3",
+          "default": "Smart value"
+        },
+        {
+          "type": "text",
+          "id": "visual_caption",
+          "label": "Left image caption",
+          "default": "Good hair days, minus the big spend."
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "CTA label",
+          "default": "Shop now"
+        },
+        {
+          "type": "url",
+          "id": "cta_link",
+          "label": "CTA link override"
+        },
+        {
+          "type": "color",
+          "id": "background_color",
+          "label": "Right panel background colour",
+          "default": "#f7bfd3"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luna Spotlight Slider",
+      "blocks": [
+        {
+          "type": "spotlight_slide",
+          "settings": {
+            "badge": "BEST VALUE ROUTINE",
+            "headline": "Dry fast. Style smarter.",
+            "hook": "Your everyday drying essential for a smooth finish.",
+            "bullet_1": "Fast everyday drying",
+            "bullet_2": "Smoother finish",
+            "bullet_3": "Ionic drying power",
+            "visual_caption": "Fast dry. Smooth finish.",
+            "cta_label": "Shop Hair Dryer",
+            "background_color": "#f7bdd3"
+          }
+        },
+        {
+          "type": "spotlight_slide",
+          "settings": {
+            "badge": "SMOOTH + SHINE",
+            "headline": "Sleek without the salon spend.",
+            "hook": "Smooth, polished styling with a glossy finish and smart price.",
+            "bullet_1": "Ceramic plates",
+            "bullet_2": "Easy everyday glide",
+            "bullet_3": "Smooth finish",
+            "visual_caption": "Smooth moves. Smart spend.",
+            "cta_label": "Shop Straightener",
+            "background_color": "#f3bddc"
+          }
+        },
+        {
+          "type": "spotlight_slide",
+          "settings": {
+            "badge": "SOFT WAVES + CURL",
+            "headline": "Glossy movement, made easy.",
+            "hook": "Create soft waves, bend and curl without overcomplicating your routine.",
+            "bullet_1": "25mm ceramic barrel",
+            "bullet_2": "Soft wave styling",
+            "bullet_3": "Everyday shape",
+            "visual_caption": "Curl it. Wave it. Own it.",
+            "cta_label": "Shop Curling Tong",
+            "background_color": "#e9c2f4"
+          }
+        },
+        {
+          "type": "spotlight_slide",
+          "settings": {
+            "badge": "TRAVEL READY",
+            "headline": "Touch-ups that travel.",
+            "hook": "Compact styling for weekends, gym bags, carry-ons and quick fixes.",
+            "bullet_1": "Compact format",
+            "bullet_2": "Easy to pack",
+            "bullet_3": "On-the-go styling",
+            "visual_caption": "Your good hair backup plan.",
+            "cta_label": "Shop Travel Stylers",
+            "background_color": "#c4ecff"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

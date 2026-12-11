@@ -1,0 +1,7 @@
+{%- assign rating = item.metafields.reviews.rating.value -%}
+{%- assign count = item.metafields.reviews.rating_count.value | plus: 0 -%}
+{%- if rating.rating != blank and count > 0 -%}
+  <small class="luna-shopper-rating"><span aria-hidden="true">★</span> {{ rating.rating | round: 2 }}/{{ rating.scale_max | round }} · {{ count }} customer {% if count == 1 %}review{% else %}reviews{% endif %}</small>
+{%- elsif item.metafields.judgeme.badge != blank -%}
+  <div class="jdgm-widget jdgm-preview-badge luna-shopper-rating" data-id="{{ item.id }}">{{ item.metafields.judgeme.badge }}</div>
+{%- endif -%}

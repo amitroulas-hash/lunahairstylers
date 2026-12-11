@@ -30,7 +30,7 @@
       }
     },
     "luna_page_split_showcase_GLc4yU": {
-      "type": "luna-page-split-showcase",
+      "type": "luna-vibe-picker",
       "blocks": {
         "spotlight_slide_74HHeh": {
           "type": "spotlight_slide",
