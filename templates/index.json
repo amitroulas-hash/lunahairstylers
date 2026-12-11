@@ -8,7 +8,13 @@
  * ------------------------------------------------------------
  */
 {
-  "sections": {"luna_tool_buying_guide":{"type":"luna-tool-guide","settings":{"heading":"Which Luna hair tool suits your routine?"}},
+  "sections": {
+    "luna_tool_buying_guide": {
+      "type": "luna-tool-guide",
+      "settings": {
+        "heading": "Which Luna hair tool suits your routine?"
+      }
+    },
     "luna_hero_dyTwNC": {
       "type": "luna-hero",
       "name": "Luna Hero",
@@ -305,10 +311,32 @@
       "type": "luna-community-wall",
       "name": "Luna Community Wall",
       "settings": {}
+    },
+    "luna_argan_straightener_cta": {
+      "type": "rich-text",
+      "name": "Argan Oil Straightener link",
+      "blocks": {
+        "straightener_link": {
+          "type": "button",
+          "settings": {
+            "button_label": "Shop Argan Oil Straightener",
+            "button_link": "shopify://products/ceramic-argan-oil-infused-straightener",
+            "button_style_secondary": true
+          }
+        }
+      },
+      "block_order": [
+        "straightener_link"
+      ],
+      "settings": {
+        "color_scheme": "background-1",
+        "full_width": false
+      }
     }
   },
   "order": [
     "luna_hero_dyTwNC",
+    "luna_argan_straightener_cta",
     "luna_page_split_showcase_GLc4yU",
     "luna_products_qXwMTP",
     "luna_features_wcr9Vw",
@@ -316,6 +344,7 @@
     "luna_brand_engine_CGn3k3",
     "blocks_PfGLzc",
     "1774578915702132df",
-    "luna_community_wall_AeCe6a"
-  ,"luna_tool_buying_guide"]
+    "luna_community_wall_AeCe6a",
+    "luna_tool_buying_guide"
+  ]
 }

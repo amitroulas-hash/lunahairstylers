@@ -1607,6 +1607,9 @@ video.pbuy-main-image-{{ ai_gen_id }} {
       {%- endif -%}
        <p class="pbuy-trust-{{ ai_gen_id }}">Secure checkout&nbsp;•&nbsp;Fast dispatch from Australia
 &nbsp;•&nbsp;12-month warranty</p>
+      {% if block.settings.pbuy_shipping_note != blank %}
+        <div class="pbuy-trust-{{ ai_gen_id }} rte">{{ block.settings.pbuy_shipping_note }}</div>
+      {% endif %}
       {%- form 'product', product, id: 'pbuy-form-{{ ai_gen_id }}' -%}
   <input type="hidden" name="id" value="{{ current_variant.id }}">
   <div style="display:flex;gap:8px;align-items:stretch;margin:8px 0 6px;">
@@ -1918,6 +1921,11 @@ document.addEventListener('shopify:section:load', initGallery);
     {
   "type": "header",
   "content": "Product messaging"
+},
+{
+  "type": "richtext",
+  "id": "pbuy_shipping_note",
+  "label": "Shipping information near Add to Cart"
 },
 {
   "type": "text",
