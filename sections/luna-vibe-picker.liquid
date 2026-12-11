@@ -18,7 +18,7 @@
           {% assign model = block.settings.lifestyle_image | default: p.images[1] %}
           <div class="luna-vibe__images">
             {% if tool %}{{ tool | image_url: width: 800 | image_tag: class: 'luna-vibe__tool', loading: 'lazy', alt: p.title }}{% endif %}
-            {% if model %}{{ model | image_url: width: 500 | image_tag: class: 'luna-vibe__model', loading: 'lazy', alt: model.alt }}{% endif %}
+            {% if model %}{{ model | image_url: width: 1000 | image_tag: class: 'luna-vibe__model', loading: 'lazy', alt: model.alt }}{% endif %}
           </div>
           <div class="luna-vibe__copy">
             <p class="luna-vibe__name">{{ p.title | escape }}</p>
@@ -45,10 +45,12 @@
 .luna-vibe input:focus-visible + label,.luna-vibe a:focus-visible {outline:3px solid #8e3961;outline-offset:3px}
 .luna-vibe__card {display:none;order:1;flex:0 0 100%;min-width:0;margin-top:12px;background:#f3e5e9;border-radius:20px;overflow:hidden}
 .luna-vibe input:checked + label + article {display:grid;grid-template-columns:1.2fr 1fr}
-.luna-vibe__images {display:grid;grid-template-columns:64fr 36fr;align-items:stretch;min-width:0;background:#fff;gap:3px}
-.luna-vibe__images img {display:block;width:100%;height:100%;min-width:0;min-height:0}
-.luna-vibe__tool {object-fit:contain;max-height:360px;align-self:center}
-.luna-vibe__model {object-fit:cover;object-position:center 36%;max-height:360px}
+.luna-vibe__images {position:relative;isolation:isolate;min-width:0;min-height:320px;overflow:hidden;background:linear-gradient(145deg,#edccd7,#f3e5e9 74%)}
+.luna-vibe__images img {display:block;position:absolute;box-sizing:border-box}
+.luna-vibe__model {inset:0 auto 0 0;width:78%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:0 0 30% 0}
+.luna-vibe__tool {z-index:1;right:4%;bottom:8%;width:35%;height:53%;padding:5px;object-fit:contain;background:white;border-radius:12px;box-shadow:0 8px 24px #46213c26;transform:rotate(-4deg)}
+.luna-vibe__tool:only-child {inset:0;width:100%;height:100%;transform:none;border-radius:0}
+.luna-vibe__model:only-child {width:100%;border-radius:0}
 .luna-vibe__copy {align-self:center;padding:clamp(24px,4vw,48px)}
 .luna-vibe__copy p {font-size:16px;line-height:1.45;margin:12px 0}
 .luna-vibe__copy .luna-vibe__name {font-size:14px;font-weight:700;margin:0 0 12px}
@@ -58,7 +60,7 @@
 .luna-vibe__offer a {display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 18px;border-radius:24px;color:white;background:#46213c;text-decoration:none;font-weight:700}
 @media(max-width:700px){
 .luna-vibe input:checked + label + article {grid-template-columns:1fr}
-.luna-vibe__images {height:clamp(165px,48vw,248px)}
+.luna-vibe__images {height:clamp(215px,62vw,320px);min-height:0}
 .luna-vibe__copy {padding:20px}
 .luna-vibe label {font-size:14px}
 .luna-vibe__offer {margin-top:14px}
